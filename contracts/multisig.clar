@@ -124,9 +124,6 @@
 ;; The transaction is executed by transferring the fungible token to the recipient
 ;; Execute a SIP-010 transfer transaction
 ;; Can only be called by a signer
-;; The transaction must have been submitted by a signer
-;; The transaction must have been signed by the required number of signers
-;; The transaction is executed by transferring the fungible token to the recipient
 (define-public (execute-token-transfer-txn
         (id uint)
         (token <ft-trait>)
@@ -179,12 +176,6 @@
 ;; The transaction must have been signed by the required number of signers
 ;; The transaction is executed by transferring the STX to the recipient
 ;; The transaction ID is returned
-;; Execute an STX transfer transaction
-;; Can only be called by a signer
-;; The transaction must have been submitted by a signer
-;; The transaction must have been signed by the required number of signers
-;; The transaction is executed by transferring the STX to the recipient
-;; The transaction ID is returned
 (define-public (execute-stx-transfer-txn
         (id uint)
         (signatures (list 100 (buff 65)))
@@ -229,8 +220,6 @@
 ;; Read Only Functions
 ;; Hash a transaction
 ;; Returns the hash of the transaction
-;; Hash a transaction
-;; Returns the hash of the transaction
 (define-read-only (hash-txn (id uint))
     (let (
             ;; Load the transaction from the transactions map
@@ -243,8 +232,6 @@
     )
 )
 
-;; Extract the signer from a signature
-;; Returns the signer
 ;; Extract the signer from a signature
 ;; Returns the signer
 (define-read-only (extract-signer
@@ -264,8 +251,6 @@
 )
 
 ;; Private Functions
-;; Count the number of valid unique signatures for a transaction
-;; Returns the number of valid unique signatures
 ;; Count the number of valid unique signatures for a transaction
 ;; Returns the number of valid unique signatures
 (define-private (count-valid-unique-signature

@@ -23,24 +23,6 @@ const charlie = getAddressFromPrivateKey(charliePrivateKey, 'mocknet')
 const token = Cl.contractPrincipal(deployer, 'mock-token')
 const multisig = Cl.contractPrincipal(deployer, 'multisig')
 
-// describe('Multisig Tests', () => {
-//   beforeEach(() => {
-//     const allAccounts = [alice, bob, charlie]
-
-//     for (const account of allAccounts) {
-//       const mintResultOne = simnet.callPublicFn(
-//         'mock-token',
-//         'mint',
-//         [Cl.uint(1_000_000_000), Cl.principal(account)],
-//         account
-//       )
-
-//       expect(mintResultOne.events.length).toBeGreaterThan(0)
-
-//       simnet.mintSTX(account, 100_000_000n)
-//     }
-//   })
-// })
 
 
 beforeEach(() => {
